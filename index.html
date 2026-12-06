@@ -25,6 +25,7 @@
     <nav>
       <a href="#why">Why</a>
       <a href="#features">Features</a>
+      <a href="#modules">Modules</a>
       <a href="#architecture">How it works</a>
       <a href="#status">Status</a>
       <a href="#faq">FAQ</a>
@@ -51,6 +52,7 @@
       </div>
       <ul class="facts">
         <li><span>93</span>original darktable modules in the engine</li>
+        <li><span>33</span>modules configurable in the app today</li>
         <li><span>5.6.2</span>darktable release the engine is pinned to</li>
         <li><span>XMP</span>sidecars shared with desktop darktable</li>
         <li><span>GPL-3.0</span>free and open source</li>
@@ -124,7 +126,8 @@
       <h3 class="sub">Modules with a touch interface</h3>
       <p class="muted">
         Every module can render; these already have a dedicated control panel in the app. More
-        follow with every release.
+        follow with every release. The complete per-module state is listed under
+        <a href="#modules">Modules</a>.
       </p>
       <div class="module-groups">
         <div>
@@ -159,6 +162,66 @@
       </div>
     </section>
 
+    <section id="modules">
+
+      <h2>Modules &amp; their state</h2>
+      <p>
+        The engine is darktable 5.6.2 with all 93 original processing modules, so every edit made
+        on the desktop renders on the phone. To <em>configure</em> a module in the app, two things
+        must line up: the engine’s host bridge must accept edits for it
+        (<code>supported_edit_operation</code> in <code>droidtable_host.c</code>) and the app must ship
+        a touch panel for it (the darkroom’s module list). Cross-referencing both lists yields the
+        33 modules below — every engine-supported module has a panel, so all of them are
+        configurable in Droidtable today:
+      </p>
+      <div class="table-wrap">
+        <table class="modules">
+          <thead>
+            <tr><th>Module</th><th>darktable operation</th><th>Engine edits</th><th>Touch panel</th><th>State</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>White balance</td><td><code>temperature</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Highlight reconstruction</td><td><code>highlights</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Exposure</td><td><code>exposure</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Color calibration</td><td><code>channelmixerrgb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Color balance rgb</td><td><code>colorbalancergb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>RGB primaries</td><td><code>primaries</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Astrophoto denoise</td><td><code>nlmeans</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Color equalizer</td><td><code>colorequal</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Local contrast</td><td><code>bilat</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Sharpen</td><td><code>sharpen</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Orientation</td><td><code>flip</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Rotate and perspective</td><td><code>ashift</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Crop</td><td><code>crop</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Lens correction</td><td><code>lens</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Vignette</td><td><code>vignette</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Tone equalizer</td><td><code>toneequal</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Sigmoid</td><td><code>sigmoid</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Haze removal</td><td><code>hazeremoval</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Hot pixels</td><td><code>hotpixels</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Raw chromatic aberrations</td><td><code>cacorrect</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Chromatic aberrations</td><td><code>cacorrectrgb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Grain</td><td><code>grain</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Censorize</td><td><code>censorize</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Blurs</td><td><code>blurs</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Enlarge canvas</td><td><code>enlargecanvas</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Framing</td><td><code>borders</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Retouch</td><td><code>retouch</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Color harmonizer</td><td><code>colorharmonizer</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Denoise (profiled)</td><td><code>denoiseprofile</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>External raster masks</td><td><code>rasterfile</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Graduated density</td><td><code>graduatednd</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>AgX</td><td><code>agx</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td>Filmic rgb</td><td><code>filmicrgb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="muted">
+        The remaining 60 of the 93 modules still render desktop-written sidecars but have no touch
+        panel yet; in the app they appear as read-only entries. 17 of them are deprecated in
+        darktable — they keep rendering old sidecars but cannot be added to new edits.
+      </p>
+    </section>
     <section id="workflow">
       <h2>Desktop ↔ phone workflow</h2>
       <ol class="steps">
@@ -298,7 +361,7 @@
         <summary>Can I use every darktable module?</summary>
         <p>
           The engine contains all 93 processing modules, so every edit made on the desktop is
-          rendered. Editing on the phone needs a touch panel for each module; the list above
+          rendered. Editing on the phone needs a touch panel for each module; the <a href="#modules">module table</a>
           grows with each release.
         </p>
       </details>
