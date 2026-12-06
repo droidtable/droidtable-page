@@ -257,9 +257,18 @@ table.modules { width: 100%; border-collapse: collapse; font-size: 14px; min-wid
 table.modules th, table.modules td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
 table.modules thead th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; white-space: nowrap; }
 table.modules tbody tr:last-child td { border-bottom: none; }
-table.modules .ok { color: var(--accent-2); font-weight: 700; }
-table.modules td.state { color: var(--accent-2); white-space: nowrap; }
-table.modules td.no { color: var(--warn); white-space: nowrap; }
+table.modules td.st { font-weight: 700; text-align: center; width: 28px; }
+table.modules td.ok { color: var(--accent-2); }
+table.modules td.no { color: #f85149; }
+table.modules td.dep { color: var(--warn); }
+table.modules td.todo { color: var(--muted); }
+ul.legend { list-style: none; padding: 0; margin: 12px 0 0; font-size: 14px; color: var(--muted); }
+ul.legend li { margin: 4px 0; }
+ul.legend .st { display: inline-block; width: 22px; font-weight: 700; }
+ul.legend .ok { color: var(--accent-2); }
+ul.legend .no { color: #f85149; }
+ul.legend .dep { color: var(--warn); }
+ul.legend .todo { color: var(--muted); }
 @media (max-width: 600px) {
   h1 { font-size: 32px; }
   .hero { padding-top: 36px; }

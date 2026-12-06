@@ -164,89 +164,121 @@
 
     <section id="modules">
 
-      <h2>Modules &amp; their state</h2>
+      <h2>Modules</h2>
       <p>
-        The engine is darktable 5.6.2 with all 93 original processing modules, so every edit made
-        on the desktop renders on the phone. To <em>configure</em> a module in the app, two things
-        must line up: the engine’s host bridge must accept edits for it
-        (<code>supported_edit_operation</code> in <code>droidtable_host.c</code>) and the app must ship
-        a touch panel for it (the darkroom’s module list). Cross-referencing both lists yields the
-        33 modules below — every engine-supported module has a panel, so all of them are
-        configurable in Droidtable today:
+        The engine is darktable 5.6.2 with all 93 original processing modules, so every edit made on
+        the desktop renders on the phone. The table lists all 93 modules and their state in the app.
+        Droidtable focuses on darktable’s scene-referred workflow: modules that exist only in the
+        display-referred workflow, and modules deprecated in darktable, will not get a touch interface.
       </p>
       <div class="table-wrap">
         <table class="modules">
           <thead>
-            <tr><th>Module</th><th>darktable operation</th><th>Engine edits</th><th>Touch panel</th><th>State</th></tr>
+            <tr><th></th><th>Module</th><th>darktable operation</th><th>State in the app</th></tr>
           </thead>
           <tbody>
-            <tr><td>White balance</td><td><code>temperature</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Highlight reconstruction</td><td><code>highlights</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Exposure</td><td><code>exposure</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Color calibration</td><td><code>channelmixerrgb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Color balance rgb</td><td><code>colorbalancergb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>RGB primaries</td><td><code>primaries</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Astrophoto denoise</td><td><code>nlmeans</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Color equalizer</td><td><code>colorequal</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Local contrast</td><td><code>bilat</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Sharpen</td><td><code>sharpen</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Orientation</td><td><code>flip</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Rotate and perspective</td><td><code>ashift</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Crop</td><td><code>crop</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Lens correction</td><td><code>lens</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Vignette</td><td><code>vignette</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Tone equalizer</td><td><code>toneequal</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Sigmoid</td><td><code>sigmoid</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Haze removal</td><td><code>hazeremoval</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Hot pixels</td><td><code>hotpixels</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Raw chromatic aberrations</td><td><code>cacorrect</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Chromatic aberrations</td><td><code>cacorrectrgb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Grain</td><td><code>grain</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Censorize</td><td><code>censorize</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Blurs</td><td><code>blurs</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Enlarge canvas</td><td><code>enlargecanvas</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Framing</td><td><code>borders</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Retouch</td><td><code>retouch</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Color harmonizer</td><td><code>colorharmonizer</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Denoise (profiled)</td><td><code>denoiseprofile</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>External raster masks</td><td><code>rasterfile</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Graduated density</td><td><code>graduatednd</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>AgX</td><td><code>agx</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
-            <tr><td>Filmic rgb</td><td><code>filmicrgb</code></td><td class="ok">✓</td><td class="ok">✓</td><td class="state">Configurable in app</td></tr>
+            <tr><td class="st ok">✓</td><td>AgX</td><td><code>agx</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>astrophoto denoise</td><td><code>nlmeans</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>blurs</td><td><code>blurs</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>censorize</td><td><code>censorize</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>chromatic aberrations</td><td><code>cacorrectrgb</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>color balance rgb</td><td><code>colorbalancergb</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>color calibration</td><td><code>channelmixerrgb</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>color equalizer</td><td><code>colorequal</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>color harmonizer</td><td><code>colorharmonizer</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>crop</td><td><code>crop</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>denoise (profiled)</td><td><code>denoiseprofile</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>enlarge canvas</td><td><code>enlargecanvas</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>exposure</td><td><code>exposure</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>external raster masks</td><td><code>rasterfile</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>filmic rgb</td><td><code>filmicrgb</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>framing</td><td><code>borders</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>graduated density</td><td><code>graduatednd</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>grain</td><td><code>grain</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>haze removal</td><td><code>hazeremoval</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>highlight reconstruction</td><td><code>highlights</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>hot pixels</td><td><code>hotpixels</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>lens correction</td><td><code>lens</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>local contrast</td><td><code>bilat</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>orientation</td><td><code>flip</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>raw chromatic aberrations</td><td><code>cacorrect</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>retouch</td><td><code>retouch</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>rgb primaries</td><td><code>primaries</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>rotate and perspective</td><td><code>ashift</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>sharpen</td><td><code>sharpen</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>sigmoid</td><td><code>sigmoid</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>tone equalizer</td><td><code>toneequal</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>vignetting</td><td><code>vignette</code></td><td>Supported</td></tr>
+            <tr><td class="st ok">✓</td><td>white balance</td><td><code>temperature</code></td><td>Supported</td></tr>
+            <tr><td class="st todo">○</td><td>bloom</td><td><code>bloom</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>color balance</td><td><code>colorbalance</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>color contrast</td><td><code>colorcontrast</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>color look up table</td><td><code>colorchecker</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>color mapping</td><td><code>colormapping</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>color reconstruction</td><td><code>colorreconstruct</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>composite</td><td><code>overlay</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>contrast equalizer</td><td><code>atrous</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>demosaic</td><td><code>demosaic</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>diffuse or sharpen</td><td><code>diffuse</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>display encoding</td><td><code>gamma</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>dither or posterize</td><td><code>dither</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>highpass</td><td><code>highpass</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>input color profile</td><td><code>colorin</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>liquify</td><td><code>liquify</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>lowlight vision</td><td><code>lowlight</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>lowpass</td><td><code>lowpass</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>LUT 3D</td><td><code>lut3d</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>mask manager</td><td><code>mask_manager</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>negadoctor</td><td><code>negadoctor</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>output color profile</td><td><code>colorout</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>overexposed</td><td><code>overexposed</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>raw black/white point</td><td><code>rawprepare</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>raw denoise</td><td><code>rawdenoise</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>raw overexposed</td><td><code>rawoverexposed</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>rotate pixels</td><td><code>rotatepixels</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>scale into final size</td><td><code>finalscale</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>scale pixels</td><td><code>scalepixels</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>soften</td><td><code>soften</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>surface blur</td><td><code>bilateral</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>tone curve</td><td><code>tonecurve</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>unbreak input profile</td><td><code>profile_gamma</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st todo">○</td><td>watermark</td><td><code>watermark</code></td><td>Not yet implemented</td></tr>
+            <tr><td class="st no">✗</td><td>base curve</td><td><code>basecurve</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>color correction</td><td><code>colorcorrection</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>color zones</td><td><code>colorzones</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>colorize</td><td><code>colorize</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>monochrome</td><td><code>monochrome</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>rgb curve</td><td><code>rgbcurve</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>rgb levels</td><td><code>rgblevels</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>shadows and highlights</td><td><code>shadhi</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>split-toning</td><td><code>splittoning</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st no">✗</td><td>velvia</td><td><code>velvia</code></td><td>Display-referred only</td></tr>
+            <tr><td class="st dep">⚠</td><td>basic adjustments</td><td><code>basicadj</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>channel mixer</td><td><code>channelmixer</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>color transfer</td><td><code>colortransfer</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>contrast brightness saturation</td><td><code>colisa</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>crop and rotate</td><td><code>clipping</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>defringe</td><td><code>defringe</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>fill light</td><td><code>relight</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>filmic</td><td><code>filmic</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>global tonemap</td><td><code>globaltonemap</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>invert</td><td><code>invert</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>legacy equalizer</td><td><code>equalizer</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>levels</td><td><code>levels</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>old local contrast</td><td><code>clahe</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>spot removal</td><td><code>spots</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>tone mapping</td><td><code>tonemap</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>vibrance</td><td><code>vibrance</code></td><td>Deprecated</td></tr>
+            <tr><td class="st dep">⚠</td><td>zone system</td><td><code>zonesystem</code></td><td>Deprecated</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="muted">
-        The remaining 60 of the 93 modules still render desktop-written sidecars but have no touch
-        panel yet; in the app they appear as read-only entries. 17 of them are deprecated in
-        darktable — they keep rendering old sidecars but cannot be added to new edits.
-      </p>
-      <h3 class="sub">Display-referred-only modules &mdash; not planned</h3>
-      <p class="muted">
-        Decided 2026-12-06 (recorded in the app repository’s <code>ROADMAP.md</code>): Droidtable supports
-        the scene-referred workflows only. These ten modules exist only in darktable’s display-referred
-        module groups, so the engine accepts no edits for them and the app has no panel — and none will
-        be added:
-      </p>
-      <div class="table-wrap">
-        <table class="modules">
-          <thead>
-            <tr><th>Module</th><th>darktable operation</th><th>Engine edits</th><th>Touch panel</th><th>State</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>Base curve</td><td><code>basecurve</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>RGB curve</td><td><code>rgbcurve</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>RGB levels</td><td><code>rgblevels</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Shadows and highlights</td><td><code>shadhi</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Color correction</td><td><code>colorcorrection</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Color zones</td><td><code>colorzones</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Monochrome</td><td><code>monochrome</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Velvia</td><td><code>velvia</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Colorize</td><td><code>colorize</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-            <tr><td>Split-toning</td><td><code>splittoning</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
-          </tbody>
-        </table>
-      </div>
+      <ul class="legend">
+        <li><span class="st ok">✓</span> <strong>Supported</strong> — editable in the app with a dedicated touch panel</li>
+        <li><span class="st todo">○</span> <strong>Not yet implemented</strong> — renders desktop-made edits; a touch panel is planned</li>
+        <li><span class="st no">✗</span> <strong>Display-referred only</strong> — exists only in darktable’s display-referred workflow; will not get a touch interface</li>
+        <li><span class="st dep">⚠</span> <strong>Deprecated</strong> — deprecated in darktable; will not get a touch interface, still renders old sidecars</li>
+      </ul>
     </section>
     <section id="workflow">
       <h2>Desktop ↔ phone workflow</h2>
@@ -389,7 +421,7 @@
           The engine contains all 93 processing modules, so every edit made on the desktop is
           rendered. Editing on the phone needs a touch panel for each module; the <a href="#modules">module table</a>
           grows with each release. The modules that exist only in darktable’s display-referred
-          workflow are not planned (decided 2026-12-06).
+          workflow are not planned.
         </p>
       </details>
       <details>
