@@ -107,7 +107,7 @@
             <li>Histogram, waveform and vectorscope</li>
             <li>History panel with undo and redo</li>
             <li>Export of the developed image</li>
-            <li>darktable's workflow setting: scene-referred (sigmoid, filmic, AgX) or display-referred</li>
+            <li>darktable's scene-referred workflow setting (sigmoid, filmic or AgX)</li>
           </ul>
         </div>
         <div class="tile">
@@ -221,6 +221,32 @@
         panel yet; in the app they appear as read-only entries. 17 of them are deprecated in
         darktable — they keep rendering old sidecars but cannot be added to new edits.
       </p>
+      <h3 class="sub">Display-referred-only modules &mdash; not planned</h3>
+      <p class="muted">
+        Decided 2026-12-06 (recorded in the app repository’s <code>ROADMAP.md</code>): Droidtable supports
+        the scene-referred workflows only. These ten modules exist only in darktable’s display-referred
+        module groups, so the engine accepts no edits for them and the app has no panel — and none will
+        be added:
+      </p>
+      <div class="table-wrap">
+        <table class="modules">
+          <thead>
+            <tr><th>Module</th><th>darktable operation</th><th>Engine edits</th><th>Touch panel</th><th>State</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Base curve</td><td><code>basecurve</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>RGB curve</td><td><code>rgbcurve</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>RGB levels</td><td><code>rgblevels</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Shadows and highlights</td><td><code>shadhi</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Color correction</td><td><code>colorcorrection</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Color zones</td><td><code>colorzones</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Monochrome</td><td><code>monochrome</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Velvia</td><td><code>velvia</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Colorize</td><td><code>colorize</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+            <tr><td>Split-toning</td><td><code>splittoning</code></td><td>&mdash;</td><td>&mdash;</td><td class="state no">Will not be added</td></tr>
+          </tbody>
+        </table>
+      </div>
     </section>
     <section id="workflow">
       <h2>Desktop ↔ phone workflow</h2>
@@ -362,7 +388,8 @@
         <p>
           The engine contains all 93 processing modules, so every edit made on the desktop is
           rendered. Editing on the phone needs a touch panel for each module; the <a href="#modules">module table</a>
-          grows with each release.
+          grows with each release. The modules that exist only in darktable’s display-referred
+          workflow are not planned (decided 2026-12-06).
         </p>
       </details>
       <details>
