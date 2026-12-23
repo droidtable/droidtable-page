@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install Droidtable — darktable’s engine on Android</title>
+<meta name="description" content="How to install the Droidtable APK from GitHub releases on an Android phone: download, allow unknown sources, install, grant folder access.">
+
+<link rel="icon" type="image/svg+xml" href="assets/droidtable-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/droidtable-mark-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+<meta name="theme-color" content="#0d1117">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="index.html" class="brand"><img class="logo-img" src="assets/droidtable-logo-dark.svg" alt="Droidtable"></a>
+    <nav>
+      <a href="index.html#why">Why</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#modules">Modules</a>
+      <a href="install.html">Install</a>
+      <a href="index.html#architecture">How it works</a>
+      <a href="index.html#status">Status</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section>
+      <h2>Install Droidtable</h2>
+      <p>
+        Droidtable is distributed as an APK on GitHub — there is no Play Store listing. Download the
+        latest release, allow installation from your browser or file manager once, and the app is ready.
+      </p>
+
+      <h3 class="sub">Requirements</h3>
+      <ul class="features">
+        <li><strong>Android 15</strong> (API level 35) or later.</li>
+        <li><strong>64-bit ARM</strong> device (<code>arm64-v8a</code>).</li>
+        <li><strong>darktable 5.6.1 or later</strong> on the desktop if you exchange sidecars with it.</li>
+        <li>RAW formats supported by darktable’s 5.6.2 decoders; JPEG and other common formats as well.</li>
+      </ul>
+
+      <h3 class="sub">1. Download the APK</h3>
+      <ol class="steps">
+        <li>
+          <strong>Open the releases page</strong> on your phone or desktop:
+          <a href="https://github.com/droidtable/Droidtable/releases">github.com/droidtable/Droidtable/releases</a>
+        </li>
+        <li>
+          <strong>Download the newest <code>.apk</code></strong> asset of the latest release. On a phone,
+          long-press the file and choose <em>Download</em>; the download appears in your notifications.
+        </li>
+      </ol>
+
+      <h3 class="sub">2. Allow installation from unknown sources</h3>
+      <p>
+        Android blocks apps installed outside the Play Store by default. Allow it once for the app you
+        downloaded with:
+      </p>
+      <ol class="steps">
+        <li><strong>Settings → Apps → Special app access → Install unknown apps</strong>.</li>
+        <li>
+          <strong>Pick your browser or file manager</strong> (Chrome, Files, Downloads, …) and switch
+          <em>Allow from this source</em> on.
+        </li>
+      </ol>
+      <p class="muted">
+        Alternatively, just tap the downloaded APK and choose <em>Install anyway</em> when Android asks.
+      </p>
+
+      <h3 class="sub">3. Install and open</h3>
+      <ol class="steps">
+        <li><strong>Tap the downloaded APK</strong> and confirm <em>Install</em>.</li>
+        <li><strong>Open Droidtable</strong> from the app drawer.</li>
+      </ol>
+
+      <h3 class="sub">4. Grant access to your photo folder</h3>
+      <p>
+        On first start Droidtable asks for one <strong>folder</strong> (Android’s Storage Access Framework),
+        not single files — it needs the folder to read and write the <code>.xmp</code> sidecars next to your
+        photos. Pick the folder that holds your RAW files and their sidecars. The grant is remembered and
+        can be changed later in the Lighttable.
+      </p>
+
+      <h3 class="sub">5. Open a photo and edit</h3>
+      <p>
+        Browse to a RAW or JPEG in the Lighttable and tap it. If a <code>&lt;name&gt;.xmp</code> sidecar from
+        desktop darktable exists, its edits are shown and you continue where you left off; press <em>Save</em>
+        in the Darkroom to write the sidecar back in darktable’s own format.
+      </p>
+
+      <h3 class="sub">Troubleshooting</h3>
+      <ul class="features">
+        <li><strong>“App not installed”:</strong> the download may be incomplete — re-download the APK; check that your device is 64-bit ARM and runs Android 15 or later.</li>
+        <li><strong>“Install blocked”:</strong> enable <em>Install unknown apps</em> for your browser or file manager (step 2).</li>
+        <li><strong>Signature mismatch when updating:</strong> uninstall the previous build first, then install the new APK.</li>
+        <li><strong>No folder shows up:</strong> make sure you picked the folder itself, not a single file, in the folder picker.</li>
+      </ul>
+
+      <div class="note">
+        Current builds are development builds. The first public APK will be published on the
+        <a href="https://github.com/droidtable/Droidtable/releases">app’s releases page</a>; until then,
+        engine-only pre-release packages are available on the
+        <a href="https://github.com/droidtable/darktable/releases">darktable fork’s release page</a>.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Droidtable — served by GitHub Pages from
+    <a href="https://github.com/droidtable/droidtable-page">this repository</a>.
+    Logo and icons in <a href="assets/">assets/</a> are original and
+    <a href="assets/CC0-1.0.txt">CC0 1.0</a>.
+    darktable is a trademark of its respective owners; Droidtable is not affiliated with the darktable project.
+  </div>
+</footer>
+</body>
+</html>
