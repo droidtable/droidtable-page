@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started with Droidtable</title>
+<meta name="description" content="A step-by-step tour of Droidtable: choose a photo folder, browse the Lighttable, edit in the Darkroom with darktable modules, masks and crop, then save and export.">
+<meta name="robots" content="noindex">
+
+<link rel="icon" type="image/svg+xml" href="assets/droidtable-mark.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/droidtable-mark-32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon-180.png">
+<meta name="theme-color" content="#0d1117">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a href="index.html" class="brand"><img class="logo-img" src="assets/droidtable-logo-dark.svg" alt="Droidtable"></a>
+    <nav>
+      <a href="index.html#why">Why</a>
+      <a href="index.html#features">Features</a>
+      <a href="index.html#modules">Modules</a>
+      <a href="install.html">Install</a>
+      <a href="index.html#architecture">How it works</a>
+      <a href="index.html#status">Status</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="index.html#links">Links</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <section>
+      <h2>Getting started</h2>
+      <p>
+        This guide walks through a first editing session: pick a folder, open a photo, edit it with
+        darktable’s modules, and save or export the result. It assumes Droidtable is already
+        installed — if not, see <a href="install.html">Install</a> first.
+      </p>
+      <p class="muted">
+        Screenshots were taken on a Fairphone 6 with Droidtable 0.1.0. Tap any screenshot for the full-size image.
+      </p>
+      <ol class="toc">
+        <li><a href="#folder">Choose your photo folder</a></li>
+        <li><a href="#lighttable">Browse the Lighttable</a></li>
+        <li><a href="#darkroom">Open a photo in the Darkroom</a></li>
+        <li><a href="#modules">Find a module</a></li>
+        <li><a href="#adjust">Adjust a module</a></li>
+        <li><a href="#crop">Crop</a></li>
+        <li><a href="#masks">Limit an edit with a mask</a></li>
+        <li><a href="#history">Undo with history and snapshots</a></li>
+        <li><a href="#save">Save the sidecar</a></li>
+        <li><a href="#export">Export</a></li>
+        <li><a href="#settings">Settings</a></li>
+        <li><a href="#landscape">Landscape and tablets</a></li>
+      </ol>
+    </section>
+
+    <section id="folder">
+      <h2>1. Choose your photo folder</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/01-choose-folder.png"><img src="screenshots/getting-started/01-choose-folder.webp" width="540" height="1114" loading="lazy" alt="Android folder picker showing the photo folder with RAW files and their XMP sidecars"></a>
+        <div>
+          <p>
+            Tap <strong>Choose photo folder</strong> on the Lighttable. Android’s folder picker opens
+            (in your phone’s language).
+          </p>
+          <ul>
+            <li>Navigate to the folder that holds your RAW files — and, if you use desktop darktable, their <code>.xmp</code> sidecars.</li>
+            <li>Tap <strong>Use this folder</strong> and confirm <strong>Allow</strong>.</li>
+          </ul>
+          <p>
+            Droidtable asks for a whole folder, not single files, because it reads and writes the
+            sidecars next to your photos. The grant is remembered; tap the <strong>Folder:</strong>
+            button at any time to switch to another folder.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lighttable">
+      <h2>2. Browse the Lighttable</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/02-lighttable.png"><img src="screenshots/getting-started/02-lighttable.webp" width="540" height="1114" loading="lazy" alt="Lighttable grid with six photo thumbnails, most marked XMP"></a>
+        <div>
+          <p>
+            The Lighttable shows the photos in the folder. A small <strong>XMP</strong> label means the
+            photo already has a darktable sidecar; its thumbnail shows that edit.
+          </p>
+          <ul>
+            <li><strong>Tap</strong> a photo to open it in the Darkroom.</li>
+            <li><strong>Filter</strong> narrows the grid: show only RAW files or also other images, and only photos with or without a sidecar.</li>
+            <li>The <strong>gear</strong> opens the settings (see <a href="#settings">below</a>).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/03-photo-menu.png"><img src="screenshots/getting-started/03-photo-menu.webp" width="540" height="1114" loading="lazy" alt="Long-press menu on a photo with Duplicate image, Duplicate original, Export and Delete edit"></a>
+        <div>
+          <h3>Long-press a photo</h3>
+          <p>A long press opens darktable’s lighttable actions for that photo:</p>
+          <ul>
+            <li><strong>Duplicate image</strong> — a new version (<code>_01</code>, <code>_02</code> …) that starts from the current edit.</li>
+            <li><strong>Duplicate original</strong> — a new version that starts from the default, unedited history.</li>
+            <li><strong>Export…</strong> — render the photo to a file (see <a href="#export">Export</a>).</li>
+            <li><strong>Delete edit</strong> — removes the photo’s sidecar. This cannot be undone.</li>
+          </ul>
+          <p class="muted">The filter dialog:</p>
+          <a class="shot" href="screenshots/getting-started/13-filter.png" style="max-width:200px"><img src="screenshots/getting-started/13-filter.webp" width="540" height="1114" loading="lazy" alt="Lighttable filter dialog: show non-Raw images, all images, without sidecar, with sidecar"></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="darkroom">
+      <h2>3. Open a photo in the Darkroom</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/04-darkroom.png"><img src="screenshots/getting-started/04-darkroom.webp" width="540" height="1114" loading="lazy" alt="Darkroom showing a black-and-white mountain landscape edited in desktop darktable"></a>
+        <div>
+          <p>
+            The Darkroom renders the photo with darktable’s own engine. If a sidecar from desktop
+            darktable exists, its whole history is applied — this black-and-white edit was made on the
+            desktop and shows up unchanged.
+          </p>
+          <p><strong>Pinch or double-tap</strong> the preview to zoom. The toolbar at the top, from left to right:</p>
+          <ul>
+            <li><strong>History</strong> — the list of edit steps.</li>
+            <li><strong>Snapshots</strong> — take a snapshot and compare it with the current edit.</li>
+            <li><strong>Save</strong> — write the edit to the photo’s <code>.xmp</code> sidecar.</li>
+            <li><strong>Histogram</strong> — show the histogram under the preview.</li>
+            <li><strong>Modules</strong> — the processing modules.</li>
+          </ul>
+          <p>Use Android’s <strong>back</strong> gesture to return to the Lighttable.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="modules">
+      <h2>4. Find a module</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/05-module-groups.png"><img src="screenshots/getting-started/05-module-groups.webp" width="540" height="1114" loading="lazy" alt="Modules panel with the five module group icons and the list of active modules"></a>
+        <div>
+          <p>
+            Tap <strong>Modules</strong>. The row of icons switches between darktable’s module groups:
+          </p>
+          <ul>
+            <li><strong>active modules</strong> — everything that is switched on for this photo.</li>
+            <li><strong>base</strong> — exposure, white balance, crop, rotate and perspective, tone mapping (sigmoid, filmic, AgX), tone equalizer …</li>
+            <li><strong>color</strong> — color balance rgb, color calibration, color equalizer, color harmonizer …</li>
+            <li><strong>correct</strong> — denoise, lens correction, retouch, sharpen …</li>
+            <li><strong>effect</strong> — vignette, graduated density, grain, diffuse or sharpen, and other creative modules.</li>
+          </ul>
+          <p>Only groups that contain a module for this photo are shown. Tapping the selected group again shows the active modules. Tap a module’s name to expand or collapse it.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="adjust">
+      <h2>5. Adjust a module</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/06-exposure-module.png"><img src="screenshots/getting-started/06-exposure-module.webp" width="540" height="1114" loading="lazy" alt="Expanded Exposure module with exposure and black level sliders and two switches"></a>
+        <div>
+          <p>An expanded module shows darktable’s controls as sliders, switches and lists. The preview updates as you drag.</p>
+          <p>The four buttons in each module header:</p>
+          <ul>
+            <li><strong>+</strong> — instances: add, duplicate or delete another instance of the module.</li>
+            <li><strong>Pencil</strong> — rename the instance.</li>
+            <li><strong>Circle</strong> — masks: limit the module to part of the image (see <a href="#masks">masks</a>).</li>
+            <li><strong>Power</strong> — switch the module on or off.</li>
+          </ul>
+          <p>
+            Some controls have a <strong>picker</strong>, like the one next to <em>Exposure</em>: tap it,
+            then mark a region of the photo to set the value automatically.
+          </p>
+        </div>
+      </div>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/07-color-balance-rgb.png"><img src="screenshots/getting-started/07-color-balance-rgb.webp" width="540" height="1114" loading="lazy" alt="Color balance rgb module with master, 4 ways and masks tabs"></a>
+        <div>
+          <h3>Tabs and precise values</h3>
+          <p>
+            Larger modules keep darktable’s tabs — here <em>master</em>, <em>4 ways</em> and
+            <em>masks</em> in color balance rgb.
+          </p>
+          <p>
+            <strong>Tap a value</strong> (the label above a slider) to type an exact number instead of dragging.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="crop">
+      <h2>6. Crop</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/08-crop.png"><img src="screenshots/getting-started/08-crop.webp" width="540" height="1114" loading="lazy" alt="Crop editor with a crop frame, rule-of-thirds grid and aspect ratio controls"></a>
+        <div>
+          <p>
+            In the <strong>base</strong> group, expand <strong>Crop</strong> and tap <strong>Edit crop</strong>.
+            A full-screen editor opens.
+          </p>
+          <ul>
+            <li>Drag the <strong>handles</strong> to change the frame, or drag inside it to move it.</li>
+            <li>Choose an <strong>aspect ratio</strong> at the bottom (freehand, 3:2, 1:1 …) and switch between landscape and portrait.</li>
+            <li><strong>✓</strong> applies the crop, <strong>✕</strong> discards it.</li>
+          </ul>
+          <p class="muted">
+            Rotation, perspective, vignette, graduated density, retouch and denoise have similar editors,
+            opened with the <em>Edit …</em> button inside each module.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="masks">
+      <h2>7. Limit an edit with a mask</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/09-drawn-mask.png"><img src="screenshots/getting-started/09-drawn-mask.webp" width="540" height="1114" loading="lazy" alt="Mask editor with an ellipse drawn over the trees and the drawn mask shape tools"></a>
+        <div>
+          <p>
+            Tap the <strong>masks</strong> button in a module header. The icons along the middle choose
+            the mask type, as in darktable: <em>off</em>, <em>uniformly</em>, <em>drawn mask</em>,
+            <em>parametric mask</em>, <em>drawn &amp; parametric</em>, and <em>raster mask</em>.
+          </p>
+          <ul>
+            <li>For a <strong>drawn mask</strong>, pick a shape — circle, ellipse, path, brush or gradient.</li>
+            <li><strong>Drag on the photo</strong> to create the shape. Drag its center to move it and its outline to resize it.</li>
+            <li>Below, set the shape’s <strong>feather</strong>, and the module’s <strong>blend mode</strong> and <strong>opacity</strong>.</li>
+            <li>Undo and redo are in the top bar; <strong>✓</strong> keeps the mask, <strong>✕</strong> discards it.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/10-mask-overlay.png"><img src="screenshots/getting-started/10-mask-overlay.webp" width="540" height="1114" loading="lazy" alt="The same mask with the yellow mask overlay shown"></a>
+        <div>
+          <h3>Check the mask</h3>
+          <p>
+            Tap the <strong>eye</strong> in the top bar to show the mask in yellow, just like darktable’s
+            mask display. Tap it again to hide it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="history">
+      <h2>8. Undo with history and snapshots</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/11-history-histogram.png"><img src="screenshots/getting-started/11-history-histogram.webp" width="540" height="1114" loading="lazy" alt="History panel with a list of edit steps and the histogram below"></a>
+        <div>
+          <p>
+            <strong>History</strong> lists every edit step, the same history darktable stores in the
+            sidecar. Tap an older step to go back to it; the steps after it are undone.
+          </p>
+          <p>
+            <strong>Histogram</strong> can be shown together with any panel.
+          </p>
+          <p>
+            <strong>Snapshots</strong> → <em>Take snapshot</em> saves the current look. Open a snapshot
+            to compare it with the current edit in a split view, or roll back to it.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="save">
+      <h2>9. Save the sidecar</h2>
+      <p>
+        Tap <strong>Save</strong> in the Darkroom toolbar to write your edit to
+        <code>&lt;photo&gt;.xmp</code> next to the RAW file, in darktable’s own format. Desktop darktable
+        (5.6.1 or later) opens the same sidecar and continues where you left off — and the other way round.
+      </p>
+      <p>
+        If you leave the Darkroom with unsaved edits, Droidtable asks whether to <strong>Save</strong>,
+        <strong>Discard</strong> or <strong>Cancel</strong>.
+      </p>
+      <div class="note">
+        Your RAW files are never changed. All edits live in the <code>.xmp</code> sidecar; deleting it
+        (Lighttable → long press → <em>Delete edit</em>) returns the photo to its original state.
+      </div>
+    </section>
+
+    <section id="export">
+      <h2>10. Export</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/12-export.png"><img src="screenshots/getting-started/12-export.webp" width="540" height="1114" loading="lazy" alt="Export dialog with filename pattern, conflict handling, format, quality and size"></a>
+        <div>
+          <p>
+            Long-press a photo in the Lighttable and choose <strong>Export…</strong>. The options follow
+            darktable’s export module:
+          </p>
+          <ul>
+            <li><strong>Filename pattern</strong> with darktable’s variables. The default,
+              <code>$(FILE_FOLDER)/darktable_exported/$(FILE_NAME)</code>, writes into a
+              <code>darktable_exported</code> folder next to the photo.</li>
+            <li><strong>On conflict</strong> — create a unique filename, overwrite, overwrite if changed, or skip.</li>
+            <li><strong>Format</strong> — JPEG, PNG, TIFF, PDF, PPM or PFM, with each format’s options.</li>
+            <li><strong>Size</strong> — a maximum size in pixels or a scale factor, with optional high-quality resampling.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="settings">
+      <h2>11. Settings</h2>
+      <div class="guide-step">
+        <a class="shot" href="screenshots/getting-started/14-settings.png"><img src="screenshots/getting-started/14-settings.webp" width="540" height="1114" loading="lazy" alt="Settings dialog with workflow defaults, display backlight and brush pressure"></a>
+        <div>
+          <p>The gear on the Lighttable opens the settings:</p>
+          <ul>
+            <li><strong>Auto-apply pixel workflow defaults</strong> — the starting point for photos without a sidecar:
+              scene-referred with sigmoid, filmic or AgX, the legacy display-referred workflow, or none.
+              Photos with a sidecar always keep their own history.</li>
+            <li><strong>Display</strong> — calibrate the screen brightness used while editing, so shadow detail stays visible.</li>
+            <li><strong>Brush masks</strong> — what a stylus’ pen pressure changes while painting brush masks.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="landscape">
+      <h2>12. Landscape and tablets</h2>
+      <div class="guide-step wide">
+        <a class="shot" href="screenshots/getting-started/15-landscape-darkroom.png"><img src="screenshots/getting-started/15-landscape-darkroom.webp" width="1240" height="485" loading="lazy" alt="Darkroom in landscape: preview on the left, color balance rgb on the right, toolbar along the right edge"></a>
+        <div>
+          <p>
+            Turn the phone sideways — or use a tablet — and the Darkroom puts the preview beside the
+            module panel, with the toolbar along the edge. In portrait, the controls never take more than
+            half of the screen, so the photo always stays visible.
+          </p>
+        </div>
+      </div>
+      <div class="note">
+        Droidtable is a pre-release. Found a problem or something that works differently from desktop
+        darktable? Please report it on the
+        <a href="https://github.com/droidtable/Droidtable/issues">issue tracker</a>.
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    Droidtable — served by GitHub Pages from
+    <a href="https://github.com/droidtable/droidtable-page">this repository</a>.
+    Logo and icons in <a href="assets/">assets/</a> are original and
+    <a href="assets/CC0-1.0.txt">CC0 1.0</a>.
+    Screenshots © Michael Jakubec, all rights reserved.
+    darktable is a trademark of its respective owners; Droidtable is not affiliated with the darktable project.
+  </div>
+</footer>
+</body>
+</html>
